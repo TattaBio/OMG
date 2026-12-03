@@ -23,7 +23,8 @@ def tokenize_function(examples, tokenizer, max_seq_length: int):
 
     # NOTE: This assumes the tokenizer handles all nucleotide sequences as lower-case.
     # This is to avoid collisions with amino-acids A, T, C, G (for example Glycine).
-    igs_seqs = [seq.lower() for seq in igs_seqs]
+    # IGS are always prepended with the <+> orientation token, matching gLM2 training.
+    igs_seqs = [f"<+>{seq.lower()}" for seq in igs_seqs]
 
     # Add orientation tokens.
     orientation_map = {True: "<+>", False: "<->"}
